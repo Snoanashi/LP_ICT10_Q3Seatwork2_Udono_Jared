@@ -1,0 +1,22 @@
+body{
+    text-align: center;
+    color: rgb(43, 43, 43);
+    font-size: 50px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+p{
+    text-align: center;
+    color: rgb(43, 43, 43);
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+div{
+        text-align: center;
+    color: rgb(43, 43, 43);
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+select{
+     display.style.display = "block";
+        display.style.backgroundColor = color;
+}

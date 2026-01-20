@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+Seatwork 2 3rd Quarter
+</body>
+
+<div class="card">
+    <h2 style="margin-top:0">Team Draft</h2>
+    
+    <div class="input-group">
+        <label>Grade Level</label>
+        <select id="grade">
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Section</label>
+        <select id="section">
+            <option>Ruby</option>
+            <option>Sapphire</option>
+            <option>Emerald</option>
+            <option>Topaz</option>
+        </select>
+    </div>
+
+    <div class="checkbox-container">
+        <label class="checkbox-item">
+            <input type="checkbox" id="coolBox"> Do you have a medical clearance?
+        </label>
+        <label class="checkbox-item2">
+            <input type="checkbox" id="idBox"> Do you have an ID?
+        </label>
+    </div>
+
+    <button onclick="draftTeam()">DRAFT MY TEAM</button>
+
+    <div id="resultArea"></div>
+</div>
+
+<script>
+    function draftTeam() {
+        const hasID = document.getElementById('idBox').checked;
+        const hasCoolbox = document.getElementById('coolBox').checked;
+        const grade = document.getElementById('grade').value;
+        const section = document.getElementById('section').value;
+        const resultArea = document.getElementById('resultArea');
+
+        // Define the teams array
+        const teams = ["Red Bulls", "Yellow Tigers", "Green Hornets", "Blue Bears"];
+
+        resultArea.style.display = "block";
+
+        if (hasID && hasCoolbox) {
+            // Pick a random team from the list
+            const randomIndex = Math.floor(Math.random() * teams.length);
+            const selectedTeam = teams[randomIndex];
+
+            resultArea.style.borderColor = "#2ed573";
+            resultArea.innerHTML = `
+                <small>${grade} - ${section}</small><br>
+                <strong>ELIGIBLE</strong><br>
+                <span class="team-name">${selectedTeam}</span>
+            `;
+        } else {
+            // User is not eligible because they don't have an ID
+            resultArea.style.borderColor = "#ff4757";
+            resultArea.innerHTML = `
+                <strong style="color: #ff4757;">INELIGIBLE</strong><br>
+                <small>You need both an ID and medical clearance to participate.</small>
+            `;
+        }
+    }
+</script>
+
+</html>
